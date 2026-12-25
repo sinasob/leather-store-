@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="فروشگاه محصولات چرمی؛ خرید تکی و عمده انواع کیف، کفش، کمربند و اکسسوری چرمی.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="http://localhost:5000/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"چرمینه","description":"فروشگاه محصولات چرمی با امکان خرید تکی و عمده","currenciesAccepted":"IRR","priceRange":"$$"}</script>
+  <title>چرمینه | فروشگاه محصولات چرمی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="topline">کیفیت ماندگار، همراه روزهای شما <span>ارسال به سراسر ایران</span></div>
+  <div class="nav-wrap container">
+    <button class="icon-btn mobile-menu" aria-label="باز کردن منو" id="menuToggle">☰</button>
+    <a class="brand" href="#"><span class="brand-mark">چ</span><span>چرمینه<small>هنرِ ماندگار چرم</small></span></a>
+    <nav id="mainNav">
+      <a class="active" href="#home">صفحه اصلی</a>
+      <a href="#shop">فروشگاه</a>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#wholesale">همکاری و خرید عمده</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" title="جستجو" id="searchToggle">⌕</button>
+      <button class="icon-btn" title="حساب کاربری" id="accountBtn">♙</button>
+      <button class="cart-btn" id="cartBtn">سبد خرید <b id="cartCount">۰</b></button>
+    </div>
+  </div>
+  <div class="searchbar container" id="searchBar"><input id="searchInput" placeholder="نام محصول موردنظر را جستجو کنید..."></div>
+</header>
+
+<main>
+<section class="hero container" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">اصالت در انتخاب، زیبایی در جزئیات</span>
+    <h1>چرم طبیعی،<br><em>برای سال‌های طولانی</em></h1>
+    <p>مجموعه‌ای از کیف، کفش، کمربند و اکسسوری چرمی با طراحی ماندگار؛ برای خرید روزمره و همکاری عمده.</p>
+    <div class="hero-actions"><a class="btn btn-dark" href="#shop">مشاهده محصولات <span>←</span></a><a class="text-link" href="#wholesale">شرایط همکاری عمده</a></div>
+    <div class="hero-stats"><div><strong>۱۰۰٪</strong><small>توجه به کیفیت</small></div><div><strong>تکی و عمده</strong><small>خرید متناسب با نیاز شما</small></div><div><strong>ارسال سراسری</strong><small>به تمام ایران</small></div></div>
+  </div>
+  <div class="hero-visual"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200" alt="کیف چرمی قهوه‌ای"><div class="hero-note"><span>LEATHER COLLECTION</span><strong>زیباییِ اصیل</strong><small>جزئیاتی که تفاوت می‌سازند</small></div></div>
+</section>
+
+<section class="category-section container" id="categories">
+  <div class="section-heading"><div><span class="eyebrow">انتخاب بر اساس نیاز شما</span><h2>دسته‌بندی محصولات</h2></div><a class="text-link" href="#shop">همه محصولات ←</a></div>
+  <div class="category-grid">
+    <button class="category-card" data-category="کیف"><span class="cat-icon">▱</span><b>کیف چرمی</b><small>دستی، دوشی و اداری</small></button>
+    <button class="category-card" data-category="کیف پول"><span class="cat-icon">▤</span><b>کیف پول</b><small>ظریف و کاربردی</small></button>
+    <button class="category-card" data-category="کمربند"><span class="cat-icon">⌁</span><b>کمربند</b><small>کلاسیک و روزمره</small></button>
+    <button class="category-card" data-category="کفش"><span class="cat-icon">♧</span><b>کفش چرمی</b><small>راحتی و اصالت</small></button>
+    <button class="category-card" data-category="اکسسوری"><span class="cat-icon">◇</span><b>اکسسوری</b><small>جزئیات چرمی</small></button>
+  </div>
+</section>
+
+<section class="products-section" id="shop"><div class="container">
+  <div class="section-heading"><div><span class="eyebrow">منتخب چرمینه</span><h2>محصولات پرطرفدار</h2><p>برای خرید تکی یا ثبت سفارش همکاری</p></div>
+  <div class="filter-row"><button class="filter active" data-filter="همه">همه</button><button class="filter" data-filter="کیف">کیف</button><button class="filter" data-filter="کیف پول">کیف پول</button><button class="filter" data-filter="کمربند">کمربند</button><button class="filter" data-filter="کفش">کفش</button></div></div>
+  <div class="product-grid" id="productGrid">
+  {% for p in products %}
+    <article class="product-card" data-category="{{ p.category }}" data-name="{{ p.name }}">
+      <div class="product-image"><img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">{% if p.tag %}<span class="product-tag">{{ p.tag }}</span>{% endif %}<button class="quick-add" data-id="{{ p.id }}" aria-label="افزودن به سبد">+</button></div>
+      <div class="product-info"><small>{{ p.category }}</small><h3>{{ p.name }}</h3><div class="price-line"><strong>{{ "{:,}".format(p.price) }} <small>تومان</small><small class="price-type">{{ p.price_type }}</small></strong><button class="add-btn" data-id="{{ p.id }}">افزودن</button></div></div>
+    </article>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section class="wholesale-section container" id="wholesale">
+  <div class="wholesale-copy"><span class="eyebrow">برای فروشگاه‌ها و همکاران</span><h2>همکاری عمده،<br><em>با شرایط ویژه</em></h2><p>اگر فروشگاه یا کسب‌وکار مرتبط دارید، درخواست همکاری ثبت کنید. پس از بررسی و تأیید مدیریت، قیمت‌های همکاری برای حساب شما فعال می‌شود.</p>
+    <ul><li>قیمت اختصاصی همکاران تأییدشده</li><li>حداقل سفارش عمده: ۱۰ عدد</li><li>امکان ترکیب محصولات در سفارش</li><li>پرداخت آنلاین سفارش</li></ul>
+  </div>
+  <div class="wholesale-form"><h3>درخواست همکاری</h3>
+    {% if user %}
+      <p>سلام {{ user['name'] }}؛ نام فروشگاه یا کسب‌وکار خود را وارد کنید.</p>
+      {% if wholesale %}<p class="form-message">حساب همکاری شما تأیید شده است و قیمت همکاری برایتان فعال است.</p>
+      {% else %}<form id="wholesaleForm"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>نام فروشگاه یا کسب‌وکار<input name="business" required placeholder="نام مجموعه"></label><button class="btn btn-gold" type="submit">ارسال درخواست <span>←</span></button><div class="form-message" id="formMessage" role="status"></div></form>{% endif %}
+    {% else %}
+      <p>برای درخواست خرید عمده، ابتدا وارد حساب کاربری شوید یا ثبت‌نام کنید.</p><a class="btn btn-gold" href="/account">ورود / ثبت‌نام</a>
+    {% endif %}
+    <small>پس از تأیید مدیریت، قیمت همکاری برای حساب شما فعال می‌شود. حداقل سفارش عمده ۱۰ عدد است.</small>
+  </div>
+</section>
+
+<section class="promise container" id="about"><div><span>✦</span><b>انتخاب باکیفیت</b><small>توجه به جنس و جزئیات</small></div><div><span>◇</span><b>خرید آسان</b><small>فرآیند ساده ثبت سفارش</small></div><div><span>↗</span><b>ارسال سراسری</b><small>تحویل در سراسر ایران</small></div><div><span>♧</span><b>پشتیبانی</b><small>همراهی در خرید و همکاری</small></div></section>
+</main>
+
+<footer><div class="container footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">چ</span><span>چرمینه<small>هنرِ ماندگار چرم</small></span></a><p>ترکیبی از اصالت، کیفیت و طراحی ماندگار.</p><div><a href="#shop">فروشگاه</a><a href="#wholesale">همکاری عمده</a><a href="#about">درباره ما</a></div><small>© تمامی حقوق برای چرمینه محفوظ است.</small></div></footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h3>سبد خرید شما</h3><button id="closeCart">×</button></div><div id="cartItems" class="cart-items"><p class="empty-cart">سبد خرید شما خالی است.</p></div><div class="drawer-total"><span>جمع کل</span><strong id="cartTotal">۰ تومان</strong><button class="btn btn-dark" id="checkoutBtn">ادامه و پرداخت</button><small>اتصال درگاه پرداخت در مرحله بک‌اند انجام می‌شود.</small></div></aside>
+<div class="toast" id="toast"></div>
+<script>window.PRODUCTS = {{ products|tojson }};</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
